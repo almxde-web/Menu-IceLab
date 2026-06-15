@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>IceLab - Menú Interactivo</title>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#030407">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Montserrat:wght@900&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        body { background-color: #030407; color: #ffffff; font-family: 'Poppins', sans-serif; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
+        @keyframes neon-pulse-day { 0%, 100% { color: #ffffff; text-shadow: 0 0 7px #fff, 0 0 15px #00ffcc, 0 0 25px #00ffcc; } 50% { color: #e0fffa; text-shadow: 0 0 4px #fff, 0 0 10px #00ffcc, 0 0 18px #00ffcc; } }
+        @keyframes neon-pulse-night { 0%, 100% { color: #ffffff; text-shadow: 0 0 7px #fff, 0 0 15px #ff007f, 0 0 25px #ff007f; } 50% { color: #ffe0f0; text-shadow: 0 0 4px #fff, 0 0 10px #ff007f, 0 0 18px #ff007f; } }
+        .neon-day-glow { animation: neon-pulse-day 1.5s infinite alternate; }
+        .neon-night-glow { animation: neon-pulse-night 1.5s infinite alternate; }
+        .mobile-viewport { width: 100%; max-width: 480px; background-color: #07090e; min-height: 100vh; display: flex; flex-direction: column; position: relative; box-shadow: 0 0 35px rgba(0, 255, 204, 0.15); border-left: 1px solid rgba(255, 255, 255, 0.03); border-right: 1px solid rgba(255, 255, 255, 0.03); padding-top: calc(10px + env(safe-area-inset-top)); padding-bottom: calc(40px + env(safe-area-inset-bottom)); transition: all 0.5s ease; }
+        .mobile-viewport::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-image: radial-gradient(rgba(0, 255, 204, 0.05) 1.2px, transparent 1.2px); background-size: 20px 20px; z-index: 0; pointer-events: none; }
+        .mobile-viewport > * { position: relative; z-index: 1; }
+        .glow-day { box-shadow: 0 0 20px rgba(0, 255, 204, 0.2); border-color: #00ffcc; }
+        .glow-night { box-shadow: 0 0 25px rgba(255, 0, 127, 0.35); border-color: #ff007f; }
+        .transition-theme { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+    </style>
+</head>
+<body>
+    <div class="mobile-viewport" id="viewport">
+        <div class="header flex flex-col items-center pt-8 px-4 pb-2 text-center">
+            <h1 class="font-['Fredoka'] text-5xl uppercase tracking-widest text-white transition-all duration-300 neon-day-glow" id="textLogo">ICE LAB</h1>
+            <p class="font-['Montserrat'] text-[9px] uppercase tracking-[0.25em] text-[#00ffcc] transition-all duration-300 mt-1" id="subtextLogo">Experimentos Bajo Cero</p>
+            <h1 class="brand-title font-['Fredoka'] text-3xl uppercase tracking-widest text-center text-white transition-theme mt-4" id="mainTitle" style="text-shadow: 2px 2px 0px #ff007f, -1px -1px 0px #00ffcc;">Formulas</h1>
+        </div>
+        <div class="px-4 my-3">
+            <div class="bg-[#10141e] border border-gray-800 rounded-2xl p-1.5 flex justify-between items-center relative overflow-hidden">
+                <div class="absolute top-1.5 bottom-1.5 left-1.5 w-[48%] rounded-xl transition-all duration-300 ease-out z-0 bg-[#00ffcc] shadow-[0_0_15px_rgba(0,255,204,0.4)]" id="modeSelectorBg"></div>
+                <button onclick="setMenuMode('day')" class="w-[48%] py-3 text-center rounded-xl font-['Montserrat'] font-black text-xs uppercase tracking-wider transition-all duration-300 z-10 text-slate-950 flex justify-center items-center gap-1.5 cursor-pointer" id="btnDay">
+                    <i class="fa-solid fa-sun text-sm"></i> Día (Sin Alcohol)
+                </button>
+                <button onclick="setMenuMode('night')" class="w-[48%] py-3 text-center rounded-xl font-['Montserrat'] font-black text-xs uppercase tracking-wider transition-all duration-300 z-10 text-white flex justify-center items-center gap-1.5 cursor-pointer" id="btnNight">
+                    <i class="fa-solid fa-moon text-sm"></i> Noche (Con Alcohol)
+                </button>
+            </div>
+        </div>
+        <div class="mx-4 my-2 p-4 rounded-2xl bg-opacity-20 border transition-theme flex flex-col justify-center items-center gap-2" id="priceBanner">
+            <p class="font-['Poppins'] text-xs text-gray-400 uppercase tracking-widest" id="priceSubtitle">Reactor de Congelación Activo:</p>
+            <div class="flex w-full justify-around items-center divide-x divide-gray-800 mt-1">
+                <div class="text-center w-1/2">
+                    <span class="block text-[10px] uppercase font-['Montserrat'] text-gray-400 tracking-wider">Vaso Personal</span>
+                    <span class="font-['Montserrat'] font-black text-3.5xl text-[#fffb00] tracking-tight block transition-theme" id="pricePersonal">$10.000</span>
+                </div>
+                <div class="text-center w-1/2">
+                    <span class="block text-[10px] uppercase font-['Montserrat'] text-gray-400 tracking-wider">Vaso Grande</span>
+                    <span class="font-['Montserrat'] font-black text-3.5xl text-[#fffb00] tracking-tight block transition-theme" id="priceGrande">$17.000</span>
+                </div>
+            </div>
+        </div>
+        <div class="menu-items px-4 mt-4 flex flex-col gap-5">
+            <!-- MANGO TWIST -->
+            <div class="formula-card bg-[#0d121c] border-2 border-opacity-40 rounded-3xl p-4 flex flex-col gap-4 relative shadow-lg transition-theme" id="cardMango">
+                <div class="relative w-full h-[220px] rounded-2xl overflow-hidden border border-gray-800">
+                    <img src="mango.jpeg" class="w-full h-full object-cover" alt="Mango Twist">
+                    <span class="absolute top-3 right-3 bg-[#00ff66] text-black font-['Montserrat'] font-black text-[9px] px-3 py-1 rounded-full uppercase tracking-wider shadow-md transition-theme" id="badgeMango">Fórmula Natural</span>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <h2 class="font-['Fredoka'] text-2xl uppercase tracking-wide text-[#00ff66] transition-theme" id="titleMango">☣️ Mango Twist</h2>
+                    <p class="text-xs text-gray-300 leading-relaxed font-['Poppins'] transition-theme" id="descMango">El toque criollo y rebelde de la casa. Granizado de mango biche totalmente ácido, servido molecularmente con un choque cítrico de limón y cristales de sal.</p>
+                    <div class="bg-[#121824] border border-gray-800 rounded-xl px-3 py-2 text-[10px] font-['Montserrat'] font-black tracking-wider uppercase text-gray-400">
+                        Componentes: <span class="text-[#00ffcc] transition-theme" id="compMango">Mango Biche + Limón Molecular</span>
+                    </div>
+                </div>
+            </div>
+            <!-- BLUE SKY -->
+            <div class="formula-card bg-[#0d121c] border-2 border-opacity-40 rounded-3xl p-4 flex flex-col gap-4 relative shadow-lg transition-theme" id="cardBlue">
+                <div class="relative w-full h-[220px] rounded-2xl overflow-hidden border border-gray-800">
+                    <img src="Blue sky.jpeg" class="w-full h-full object-cover" alt="Blue Sky">
+                    <span class="absolute top-3 right-3 bg-[#00bfff] text-white font-['Montserrat'] font-black text-[9px] px-3 py-1 rounded-full uppercase tracking-wider shadow-md transition-theme" id="badgeBlue">Fórmula Natural</span>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <h2 class="font-['Fredoka'] text-2xl uppercase tracking-wide text-[#00bfff] transition-theme" id="titleBlue">🌌 Blue Sky</h2>
+                    <p class="text-xs text-gray-300 leading-relaxed font-['Poppins'] transition-theme" id="descBlue">Una reacción refrescante bajo cero. Fusión helada de mora azul premium seleccionada, combinada al instante con un toque molecular burbujeante.</p>
+                    <div class="bg-[#121824] border border-gray-800 rounded-xl px-3 py-2 text-[10px] font-['Montserrat'] font-black tracking-wider uppercase text-gray-400">
+                        Componentes: <span class="text-[#00ffcc] transition-theme" id="compBlue">Mora Azul Silvestre + Soda Molecular</span>
+                    </div>
+                </div>
+            </div>
+            <!-- RED BOOM -->
+            <div class="formula-card bg-[#0d121c] border-2 border-opacity-40 rounded-3xl p-4 flex flex-col gap-4 relative shadow-lg transition-theme" id="cardRed">
+                <div class="relative w-full h-[220px] rounded-2xl overflow-hidden border border-gray-800">
+                    <img src="Red boom.jpeg" class="w-full h-full object-cover" alt="Red Boom">
+                    <span class="absolute top-3 right-3 bg-[#ff004f] text-white font-['Montserrat'] font-black text-[9px] px-3 py-1 rounded-full uppercase tracking-wider shadow-md transition-theme" id="badgeRed">Fórmula Natural</span>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <h2 class="font-['Fredoka'] text-2xl uppercase tracking-wide text-[#ff004f] transition-theme" id="titleRed">💥 Red Boom</h2>
+                    <p class="text-xs text-gray-300 leading-relaxed font-['Poppins'] transition-theme" id="descRed">La explosión de dulzura frutal definitiva. Una bomba concentrada de fresa intensa combinada molecularmente para deleitar tus papilas gustativas de la forma más pura.</p>
+                    <div class="bg-[#121824] border border-gray-800 rounded-xl px-3 py-2 text-[10px] font-['Montserrat'] font-black tracking-wider uppercase text-gray-400">
+                        Componentes: <span class="text-[#00ffcc] transition-theme" id="compRed">Fresa Intensa Concentrada</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-6 px-4 text-[10px] font-['Montserrat'] font-black tracking-widest text-red-500 uppercase" id="warnText">
+            ⚠️ Consumo Refrescante y Apto Para Todos los Científicos ⚠️
+        </div>
+    </div>
+    <script>
+        const menuData = {
+            day: {
+                title: "Fórmulas",
+                priceBanner: "glow-day bg-[#00ffcc] bg-opacity-[0.03] border-[#00ffcc]",
+                pricePersonal: "$10.000",
+                priceGrande: "$17.000",
+                pricesSub: "Modo de Día Activo: Sin Alcohol ☀️",
+                warnText: "⚠️ Consumo Refrescante y Apto Para Todos los Científicos ⚠️",
+                cards: {
+                    mango: { badge: "Fórmula Natural", badgeBg: "#00ff66", badgeTxt: "#000000", title: "☣️ Mango Twist", desc: "El toque criollo y rebelde de la casa. Granizado de mango biche totalmente ácido, servido molecularmente con un choque cítrico de limón y cristales de sal.", comp: "Mango Biche 100% Puro + Limón Molecular" },
+                    blue: { badge: "Fórmula Natural", badgeBg: "#00bfff", badgeTxt: "#ffffff", title: "🌌 Blue Sky", desc: "Una reacción refrescante bajo cero. Fusión helada de mora azul premium seleccionada, combinada al instante con un toque molecular burbujeante.", comp: "Mora Azul Silvestre + Soda Molecular" },
+                    red: { badge: "Fórmula Natural", badgeBg: "#ff004f", badgeTxt: "#ffffff", title: "💥 Red Boom", desc: "La explosión de dulzura frutal definitiva. Una bomba concentrada de fresa intensa combinada molecularmente para deleitar tus papilas gustativas de la forma más pura.", comp: "Fresa Intensa Concentrada" }
+                }
+            },
+            night: {
+                title: "Fórmulas Con Alcohol",
+                priceBanner: "glow-night bg-[#ff007f] bg-opacity-[0.03] border-[#ff007f]",
+                pricePersonal: "$12.000",
+                priceGrande: "$17.000",
+                pricesSub: "⚠️ Modo de Noche Activo: 100% Con Alcohol 🔞",
+                warnText: "⚠️ ADVERTENCIA: CONSUMO EXCLUSIVO PARA MAYORES DE EDAD ⚠️",
+                cards: {
+                    mango: { badge: "Dosis Activa 🔞", badgeBg: "#ff0055", badgeTxt: "#ffffff", title: "☣️ Mango Twist + Licor", desc: "El toque criollo y rebelde de la casa. Granizado de mango biche totalmente ácido mezclado con el poder puro del Aguardiente Antioqueño.", comp: "Mango Biche + Aguardiente Antioqueño" },
+                    blue: { badge: "Dosis Activa 🔞", badgeBg: "#ff0055", badgeTxt: "#ffffff", title: "🌌 Blue Sky + Licor", desc: "Una reacción electrizante bajo cero. Fusión líquida de mora azul premium alterada con un fuerte golpe de vodka purificado.", comp: "Mora Azul Premium + Vodka" },
+                    red: { badge: "Doble Dosis 🔞", badgeBg: "#ff0055", badgeTxt: "#ffffff", title: "💥 Red Boom + Licor", desc: "La detonación frutal definitiva de nuestro laboratorio. Una sobredosis química de fresa intensa potenciada al límite con una doble dosis combinada de vodka y aguardiente.", comp: "Fresa Intensa + Vodka + Aguardiente" }
+                }
+            }
+        };
+        function setMenuMode(mode) {
+            const data = menuData[mode];
+            const selectorBg = document.getElementById("modeSelectorBg");
+            const btnDay = document.getElementById("btnDay");
+            const btnNight = document.getElementById("btnNight");
+            if (mode === 'day') { selectorBg.style.left = "6px"; selectorBg.style.backgroundColor = "#00ffcc"; selectorBg.style.boxShadow = "0 0 15px rgba(0,255,204,0.5)"; btnDay.style.color = "#020617"; btnNight.style.color = "#ffffff"; }
+            else { selectorBg.style.left = "50%"; selectorBg.style.backgroundColor = "#ff007f"; selectorBg.style.boxShadow = "0 0 15px rgba(255,0,127,0.5)"; btnDay.style.color = "#ffffff"; btnNight.style.color = "#020617"; }
+            document.getElementById("mainTitle").innerText = data.title;
+            const textLogo = document.getElementById("textLogo");
+            const subtextLogo = document.getElementById("subtextLogo");
+            if (mode === 'day') { textLogo.className = "font-['Fredoka'] text-5xl uppercase tracking-widest text-white transition-all duration-300 neon-day-glow"; subtextLogo.style.color = "#00ffcc"; }
+            else { textLogo.className = "font-['Fredoka'] text-5xl uppercase tracking-widest text-white transition-all duration-300 neon-night-glow"; subtextLogo.style.color = "#ff007f"; }
+            document.getElementById("pricePersonal").innerText = data.pricePersonal;
+            document.getElementById("priceGrande").innerText = data.priceGrande;
+            document.getElementById("priceSubtitle").innerText = data.pricesSub;
+            document.getElementById("warnText").innerText = data.warnText;
+            document.getElementById("priceBanner").className = `mx-4 my-2 p-4 rounded-2xl border transition-theme flex flex-col justify-center items-center gap-2 ${data.priceBanner}`;
+            
+            // Updates
+            document.getElementById("badgeMango").innerText = data.cards.mango.badge; document.getElementById("badgeMango").style.backgroundColor = data.cards.mango.badgeBg; document.getElementById("badgeMango").style.color = data.cards.mango.badgeTxt; document.getElementById("titleMango").innerText = data.cards.mango.title; document.getElementById("descMango").innerText = data.cards.mango.desc; document.getElementById("compMango").innerText = data.cards.mango.comp;
+            document.getElementById("badgeBlue").innerText = data.cards.blue.badge; document.getElementById("badgeBlue").style.backgroundColor = data.cards.blue.badgeBg; document.getElementById("badgeBlue").style.color = data.cards.blue.badgeTxt; document.getElementById("titleBlue").innerText = data.cards.blue.title; document.getElementById("descBlue").innerText = data.cards.blue.desc; document.getElementById("compBlue").innerText = data.cards.blue.comp;
+            document.getElementById("badgeRed").innerText = data.cards.red.badge; document.getElementById("badgeRed").style.backgroundColor = data.cards.red.badgeBg; document.getElementById("badgeRed").style.color = data.cards.red.badgeTxt; document.getElementById("titleRed").innerText = data.cards.red.title; document.getElementById("descRed").innerText = data.cards.red.desc; document.getElementById("compRed").innerText = data.cards.red.comp;
+        }
+        window.onload = function() { setMenuMode("day"); }
+    </script>
+</body>
+</html>
